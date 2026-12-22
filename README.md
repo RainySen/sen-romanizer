@@ -59,6 +59,7 @@ I love you
 
 - Without text arguments it reads `--file` (UTF-8) or standard input, one line at a time. Latin lines are printed as they are.
 - `--both` prints each original line above its romanization, handy for lyrics.
+- `--output romaji.txt` writes the result to a UTF-8 file instead of the console.
 - `--lang ja|zh` forces the language of kanji-only text; by default the whole input decides.
 - `python -m sen_romanizer` works the same.
 

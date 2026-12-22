@@ -38,6 +38,12 @@ def test_file_is_read_as_utf8(capsys, tmp_path):
     assert run(["--file", str(lyrics)], capsys) == "kanto\nsakura\n"
 
 
+def test_output_writes_utf8_file_and_nothing_to_console(capsys, tmp_path):
+    target = tmp_path / "romaji.txt"
+    assert run(["--both", "--output", str(target), "かんと"], capsys) == ""
+    assert target.read_text(encoding="utf-8") == "かんと\nkanto\n"
+
+
 def test_unknown_language_is_rejected(capsys):
     with pytest.raises(SystemExit):
         main(["--lang", "xx", "かんと"])
